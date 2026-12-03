@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DG-GL: differential geometry based geometric learning for protein–ligand binding energy prediction. Download the software, trained model, and supporting data from UGA Open Scholar.">
+  <meta name="color-scheme" content="light">
+  <title>DG-GL | Binding Energy Prediction</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap header-inner">
+  <a class="brand" href="#top" aria-label="WeiLab@UGA home">WeiLab@UGA</a>
+  <nav aria-label="Main navigation">
+    <a href="#overview">Overview</a>
+    <a href="#documentation">Usage</a>
+    <a href="#downloads">Download</a>
+    <a href="#publication">Publication</a>
+  </nav>
+</div></header>
+
+<main class="wrap" id="main">
+  <div class="intro">
+    <h1>DG-GL</h1>
+    <p class="subtitle">Differential Geometry Based Geometric Learning</p>
+    <p class="lead">A geometry-based approach for protein–ligand binding energy prediction using local Linux command-line software.</p>
+    <div class="intro-links">
+      <a href="https://openscholar.uga.edu/record/28515?v=zip">Download software and model</a>
+      <a href="#documentation">Usage</a>
+      <a href="#publication">Publication</a>
+    </div>
+  </div>
+
+  <section id="overview" aria-labelledby="overview-title">
+    <h2 id="overview-title">Overview</h2>
+    <p>DG-GL uses geometric descriptors from protein–ligand complexes and a trained gradient-boosting regression model to predict binding energy. Two geometric kernel configurations generate complementary molecular features, which are combined for prediction.</p>
+    <div class="feature-grid">
+      <div>
+        <h3>Protein input</h3>
+        <p>PDB structure with 3D coordinates</p>
+      </div>
+      <div>
+        <h3>Ligand input</h3>
+        <p>SDF structure with 3D coordinates</p>
+      </div>
+      <div>
+        <h3>Output</h3>
+        <p>Predicted binding energy (kcal/mol)</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="documentation" aria-labelledby="documentation-title">
+    <h2 id="documentation-title">Usage</h2>
+    <p>Run DG-GL locally on a <strong>64-bit Linux</strong> machine. Windows users may use WSL2. Python 3 and NumPy are required; the software includes the trained model and the original geometric feature calculation executable.</p>
+
+    <h3>1. Install and check</h3>
+    <div class="code-block">
+      <pre><code id="code-setup">unzip DG-GL_software.zip
+cd DG-GL_software
+python3 -m pip install -r requirements.txt
+python3 predict.py --check</code></pre>
+      <button type="button" class="copy-btn" data-copy="code-setup" aria-label="Copy setup commands">Copy</button>
+    </div>
+
+    <h3>2. Predict binding energy</h3>
+    <div class="code-block">
+      <pre><code id="code-run">python3 predict.py \
+  --protein examples/protein.pdb \
+  --ligand examples/ligand.sdf \
+  --out results --id demo</code></pre>
+      <button type="button" class="copy-btn" data-copy="code-run" aria-label="Copy prediction command">Copy</button>
+    </div>
+
+    <p>The prediction is saved to <code>results/result.txt</code> and <code>results/pred.result</code>. Model input features and intermediate geometry descriptors are also saved to the output directory.</p>
+
+    <div class="note">For meaningful predictions, provide properly prepared protein and ligand structures from the same complex in the same 3D coordinate system. The included example is for checking the software installation.</div>
+
+    <p>For additional options and MOL2 input conversion, see the <code>README.md</code> included in the software download.</p>
+  </section>
+
+  <section id="downloads" aria-labelledby="downloads-title">
+    <h2 id="downloads-title">Download</h2>
+    <ul class="download-list">
+      <li>
+        <a href="https://openscholar.uga.edu/record/28515?v=zip">DG-GL software, model, and data</a>
+        <span>UGA Open Scholar · ZIP archive</span>
+      </li>
+    </ul>
+    <p class="small">The archived package is hosted by UGA Open Scholar and includes command-line code, the trained model, kernel configurations, supporting data, and a sample input pair.</p>
+  </section>
+
+  <section id="publication" aria-labelledby="publication-title">
+    <h2 id="publication-title">Publication</h2>
+    <ol class="refs">
+      <li>
+        <a class="title" href="https://doi.org/10.1002/cnm.3179">DG-GL: Differential geometry based geometric learning of molecular datasets</a>
+        <p>Duc D. Nguyen and Guo-Wei Wei.<br>
+        <em>International Journal for Numerical Methods in Biomedical Engineering</em>, 35(3), e3179 (2019).<br>
+        DOI: 10.1002/cnm.3179</p>
+      </li>
+    </ol>
+  </section>
+</main>
+
+<footer><div class="wrap">DG-GL · Wei Lab</div></footer>
+
+<script>
+  document.querySelectorAll('.copy-btn[data-copy]').forEach(button => {
+    button.addEventListener('click', async () => {
+      const el = document.getElementById(button.dataset.copy);
+      if (!el) return;
+      try {
+        await navigator.clipboard.writeText(el.textContent);
+        button.textContent = 'Copied';
+      } catch (_) {
+        button.textContent = 'Select to copy';
+      }
+      setTimeout(() => button.textContent = 'Copy', 1800);
+    });
+  });
+</script>
+</body>
+</html>
